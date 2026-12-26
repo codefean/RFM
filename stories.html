@@ -1,0 +1,11 @@
+---
+layout: default
+title: Stories
+permalink: /stories/
+root: "../"
+---
+{% include home.html %}
+<script>
+// On a phone the stories sit below the cover, so start there. Going back returns to wherever you were.
+if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') document.getElementById('stories').scrollIntoView({ behavior: 'instant' });
+</script>

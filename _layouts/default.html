@@ -14,9 +14,9 @@
 <meta property="og:title" content="{{ name | escape }}">
 <meta property="og:description" content="{{ about | escape }}">
 <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/share.png">
-<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | remove: 'index.html' }}">
+<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | remove: 'index.html' | remove: '.html' }}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url | remove: 'index.html' }}">
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url | remove: 'index.html' | remove: '.html' }}">
 <link rel="icon" href="{{ root }}favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="{{ root }}assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{{ root }}assets/icon.svg" type="image/svg+xml">

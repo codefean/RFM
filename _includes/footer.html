@@ -3,5 +3,5 @@
     {% assign nine = "wave,jump,point,run,balance,handstand,bend,kneel,reach" | split: "," %}{% for n in nine %}{% assign fig = site.data.figures | where: "name", n | first %}<span class="{{ n }}"><span class="fig" style="--w:{{ fig.w }};--h:{{ fig.h }};background-image:url({{ include.root }}assets/art/{{ n }}.svg)"></span>{% if n == "run" %}<i></i>{% endif %}</span>
     {% endfor %}
   </div>
-  <p><a href="{{ include.root }}index.html"><img src="{{ include.root }}assets/art/address.svg" alt="remotefieldwork.com"></a><a href="mailto:{{ site.email }}"><img src="{{ include.root }}assets/art/email.svg" alt="{{ site.email }}"></a></p>
+  <p><a href="{{ include.root }}"><img src="{{ include.root }}assets/art/address.svg" alt="remotefieldwork.com"></a><a href="mailto:{{ site.email }}"><img src="{{ include.root }}assets/art/email.svg" alt="{{ site.email }}"></a></p>
 </footer>

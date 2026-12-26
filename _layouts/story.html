@@ -5,8 +5,8 @@ layout: default
 {% assign pose = page.figure | default: "wave" -%}
 {% for s in all %}{% if s.url == page.url %}{% assign next = all[forloop.index] %}{% endif %}{% endfor -%}
 <header class="row">
-  <a href="{{ page.root }}index.html">remote fieldwork</a>
-  <a href="{{ page.root }}index.html#stories">issue no. {{ site.issue }} — {{ site.year }}</a>
+  <a href="{{ page.root }}">remote fieldwork</a>
+  <a href="{{ page.root }}stories/">issue no. {{ site.issue }} — {{ site.year }}</a>
 </header>
 <main class="page">
   <div class="who">{% include figure.html name=pose root=page.root %}</div>
@@ -21,8 +21,8 @@ layout: default
   </article>
 </main>
 <nav class="after" aria-label="More stories">
-  <a class="all" href="{{ page.root }}index.html#stories">all stories</a>
-  {% if next %}<a class="strip" href="{{ page.root }}{{ next.url | remove_first: '/' }}"><small>next</small> <b class="slim">{{ next.title }}</b></a>
-  {% else %}<a class="strip" href="{{ page.root }}index.html"><small>the end</small> <b class="slim">back to the cover</b></a>{% endif %}
+  <a class="all" href="{{ page.root }}stories/">all stories</a>
+  {% if next %}<a class="strip" href="{{ page.root }}{{ next.url | remove_first: '/' | remove: '.html' }}"><small>next</small> <b class="slim">{{ next.title }}</b></a>
+  {% else %}<a class="strip" href="{{ page.root }}"><small>the end</small> <b class="slim">back to the cover</b></a>{% endif %}
 </nav>
 {% include footer.html root=page.root %}
