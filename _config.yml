@@ -9,8 +9,8 @@ description: Stories overheard, lived, or made-up. A collection of short stories
 # When www.remotefieldwork.com is connected, change these to:
 #   url: https://www.remotefieldwork.com
 #   baseurl: ""
-url: https://codefean.github.io
-baseurl: /RFM
+url: https://www.remotefieldwork.com
+baseurl: ""
 
 # Everything below makes the site run. You shouldn't need to touch it.
 collections:
