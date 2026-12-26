@@ -101,7 +101,7 @@ a:hover > .fig, a:focus-visible > .fig { animation: wobble .48s steps(1) infinit
   :root { --panel: 50vw }
   .spread { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh }
   .front { min-height: 100vh; align-self: start }
-  .front .tape { right: auto; width: 32.1%; pointer-events: none }
+  .front .tape { display: none }
   .more .front { position: sticky; top: 0 }          /* ten or more stories: the cover stays put while they scroll */
   .more .front { z-index: 1; mix-blend-mode: multiply }   /* so the tape still darkens the people passing under it */
   .back { padding: max(14px, calc(30 * var(--u))) 0 max(14px, calc(34 * var(--u))) }
