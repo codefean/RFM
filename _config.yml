@@ -1,0 +1,23 @@
+# The details that change from issue to issue. Edit these, then save.
+title: Remote Field Work
+issue: 1
+year: 2027
+email: remotefieldwork@gmail.com
+description: Stories overheard, lived, or made-up. A collection of short stories.
+
+# Your web address. Used for link previews when someone shares the site.
+# When www.remotefieldwork.com is connected, change these to:
+#   url: https://www.remotefieldwork.com
+#   baseurl: ""
+url: https://codefean.github.io
+baseurl: /RFM
+
+# Everything below makes the site run. You shouldn't need to touch it.
+collections:
+  stories:
+    output: true
+    permalink: /stories/:name.html
+defaults:
+  - scope: { path: "", type: stories }
+    values: { layout: story, root: "../" }
+exclude: [README.md]

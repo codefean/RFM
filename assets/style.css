@@ -1,0 +1,159 @@
+@font-face { font-family: "EB Garamond"; src: url(fonts/eb-garamond.woff2) format("woff2"); font-weight: 400 800; font-display: swap }
+@font-face { font-family: "EB Garamond"; src: url(fonts/eb-garamond-italic.woff2) format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap }
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap }
+
+:root {
+  --paper: #F8F5EE; --blue: #2F1BB2; --green: #62A857; --night: #14103D;
+  --serif: "EB Garamond", Georgia, serif;
+  --sans: Archivo, Helvetica, Arial, sans-serif;
+  --panel: 100vw;                        /* how wide one cover is */
+  --u: calc(var(--panel) / 850);         /* one unit of the printed cover */
+  --edge: max(16px, calc(45 * var(--u)));
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { background: var(--paper); color: var(--blue); scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { font: 400 1.2rem/1.55 var(--serif); overflow-x: clip }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px }
+::selection { background: var(--green); color: var(--night) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+/* the small wide type along the top and bottom of the covers */
+.row { display: flex; justify-content: space-between; gap: 1rem; font: 300 max(13px, calc(19.6 * var(--u)))/1.2 var(--sans); font-stretch: 125%; letter-spacing: .035em }
+.row a { text-decoration: none }
+.row a:hover { text-decoration: underline; text-underline-offset: .25em }
+
+/* the narrow italic: EB Garamond squeezed to three quarters, as on the cover */
+.slim { display: block; width: calc(100% / .76); transform: scaleX(.76); transform-origin: 0 50%; font: italic 500 1em/1 var(--serif) }
+
+/* front cover */
+.front { display: flex; flex-direction: column; min-height: calc(100svh - 3rem); padding: max(14px, calc(30 * var(--u))) 0 max(10px, calc(30 * var(--u))) }
+.front > * { margin-inline: var(--edge) }
+.word { display: block; flex: 1 1 0; width: calc(100% - 2 * var(--edge)); min-height: calc(135 * var(--u)); margin-top: max(8px, calc(16 * var(--u))); fill: currentColor }
+.front .band { position: relative; margin: calc(24 * var(--u)) 0 calc(10 * var(--u)); aspect-ratio: 850 / 347 }
+.people { position: absolute; inset: 0; background: url(art/people.svg) 0 0 / 300% 100% no-repeat; animation: wobble .48s steps(1) 6 }
+.letters { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; stroke: currentColor; stroke-width: 1.6; overflow: visible }
+.letters g { animation: land .45s cubic-bezier(.3, 0, .3, 1.25) backwards; animation-delay: calc(.25s + var(--i) * .16s) }
+.tape { position: absolute; z-index: 2; left: 85.53%; right: 0; top: 30.8%; height: 34%; background: var(--green); mix-blend-mode: multiply }
+.tag { margin-top: calc(8 * var(--u)); color: var(--blue) }
+.tag em { display: block; font-weight: 500; font-size: calc((100vw - 2 * var(--edge)) * .0885); line-height: 1.1; white-space: nowrap; transform: scaleX(.76); transform-origin: 0 50% }
+.tag small { display: block; margin-top: 5px; text-align: right; font: 300 13px/1.2 var(--sans); font-stretch: 125%; letter-spacing: .03em }
+
+/* the list of stories, beside the cover on a wide screen and under it on a phone */
+.back { display: flex; flex-direction: column; padding: 2rem 0 1.25rem }
+.back h2 { align-self: flex-start; padding: .55rem 1.6rem .65rem var(--edge); background: var(--green); color: var(--night); font: 300 1.05rem/1.2 var(--sans); font-stretch: 125%; letter-spacing: .035em }
+.back ol { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.4rem; padding: 2rem var(--edge) 3rem; --f: calc(100vw / 850) }
+.back li, .back li a { display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); min-width: 0 }   /* feet line up along each row, however long the titles are */
+.back li { grid-row: span 2; padding-bottom: var(--rowgap, 2.25rem) }
+.back li a { grid-row: 1 / -1; text-decoration: none }
+.back li:last-child:nth-child(odd) { grid-column: 1 / -1 }
+.back li .fig { justify-self: center; align-self: end }
+.back li .cap { min-width: 0; margin-top: .8rem; text-align: center }
+.back li .slim { position: relative; font-size: 1.6rem; text-align: center; text-wrap: balance }
+/* point at a story and a strip of the green tape goes down over its title */
+.back li .slim::after { content: ""; position: absolute; inset: -.14em 0 -.1em; background: var(--green); mix-blend-mode: multiply; transform: scaleX(0); transform-origin: 0 50%; transition: transform .16s ease-out }
+.back li a:focus-visible .slim::after, .back li a:active .slim::after { transform: none }
+@media (hover: hover) { .back li a:hover .slim::after { transform: none } }
+
+/* the foot of every page is the zine's back cover: nine people, the other end of the tape, and where to write */
+.backcover { overflow: clip; margin-top: 3rem; padding-bottom: max(1.4rem, 1.8vw); --f: calc(100vw / 850 * .93) }
+.nine { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; justify-items: center; row-gap: 1vw }
+.nine > span { position: relative }
+.nine .fig { max-width: none }
+.nine i { position: absolute; left: -50vw; right: 53.8%; top: 21%; height: 41.5%; background: var(--green); mix-blend-mode: multiply }
+.nine > span:hover .fig { animation: wobble .48s steps(1) infinite }
+.backcover p { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 1.6rem; padding: 0 max(16px, 5.3vw) }
+.backcover a { display: block }
+.backcover img { display: block; width: auto; height: 3.2vw }
+.backcover a + a img { height: 3.75vw }
+
+.place { display: block; margin-top: .45rem; font: 300 max(12px, calc(14.5 * var(--u)))/1.35 var(--sans); font-stretch: 125%; letter-spacing: .03em; text-wrap: balance }
+.by .place { margin: 0; font-size: 1rem }
+.nb { white-space: nowrap }
+.sign { width: .95em; height: .95em; margin-left: .2em; vertical-align: -.1em; overflow: visible }
+
+.fig { display: block; max-width: 100%; width: calc(var(--w) * var(--f)); aspect-ratio: var(--w) / var(--h); background-size: 300% 100%; background-repeat: no-repeat }
+.fidget { animation: wobble .48s steps(1) 4 }
+a:hover > .fig, a:focus-visible > .fig { animation: wobble .48s steps(1) infinite }
+@keyframes wobble { 0% { background-position: 0 0 } 33% { background-position: 50% 0 } 66% { background-position: 100% 0 } }
+@keyframes land { from { transform: translateY(-26px); opacity: 0 } }
+
+@media (min-width: 620px) {
+  .back ol { grid-template-columns: repeat(3, minmax(0, 1fr)); --f: calc(100vw / 850 * .62) }
+  .back li:last-child:nth-child(odd) { grid-column: auto }
+  .back li:last-child:nth-child(3n + 1) { grid-column: 2 }
+  .tag { display: flex; justify-content: space-between; align-items: baseline }
+  .tag em { font-size: calc(52 * var(--u)); width: calc(573 * var(--u)) }
+  .tag small { margin-top: 0; font-size: max(11px, calc(16 * var(--u))) }
+}
+
+@media (min-width: 700px) {
+  .backcover { margin-top: 5rem; --f: calc(100vw / 2252 * .93) }
+  .nine { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 1.2vw 0 .4vw }
+  .nine .run { order: -1 }          /* the runner goes first, so the tape can reach him from the edge */
+  .backcover p { margin-top: 2.2vw; padding: 0 max(18px, 2.65vw) }
+  .backcover img { height: clamp(13px, 1.65vw, 28px) }
+  .backcover a + a img { height: clamp(15.2px, 1.93vw, 32.8px) }
+}
+
+/* on a wide screen the cover and the stories sit side by side, with the tape across the seam */
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  :root { --panel: 50vw }
+  .spread { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh }
+  .front { min-height: 100vh; align-self: start }
+  .front .tape { right: auto; width: 32.1%; pointer-events: none }
+  .more .front { position: sticky; top: 0 }          /* ten or more stories: the cover stays put while they scroll */
+  .more .front { z-index: 1; mix-blend-mode: multiply }   /* so the tape still darkens the people passing under it */
+  .back { padding: max(14px, calc(30 * var(--u))) 0 max(14px, calc(34 * var(--u))) }
+  .back h2 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%) }
+  .back ol { flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: space-between; column-gap: calc(16 * var(--u)); padding: 0 var(--edge) calc(8 * var(--u)); --rowgap: min(18 * var(--u), 1.5vh); --f: calc(min(50vw / 850, 100vh / 1100) * .72) }
+  .back li .slim { font-size: clamp(1.15rem, min(33 * var(--u), 3.1vh), 2.2rem) }
+  .more .back ol { column-gap: calc(28 * var(--u)); --rowgap: max(1.8rem, 34 * var(--u)); --f: calc(50vw / 850 * .64) }
+}
+
+/* a story */
+.story .row { padding: 1.1rem var(--edge) }
+.story { --edge: max(18px, 4vw); --f: .62px }
+.page { display: grid; gap: 1.5rem; padding: 1.5rem var(--edge) 0 }
+.story h1 { font-size: clamp(3.4rem, 10vw, 7rem); line-height: .92; text-wrap: balance; overflow-wrap: anywhere }
+.by { margin-top: 1rem; font: 300 1rem/1.4 var(--sans); font-stretch: 125%; letter-spacing: .03em }
+.prose { max-width: 31em; margin-top: 2.5rem; font-size: clamp(1.2rem, 1.1rem + .35vw, 1.42rem); hanging-punctuation: first }
+.prose p + p { text-indent: 1.5em }
+.prose hr { border: 0; color: inherit; margin: 1.1em 0; text-align: center; line-height: 1 }
+.prose hr::before { content: "*"; font: italic 500 2.2em/.8 var(--serif) }
+.prose blockquote { margin: 1.2em 1.5em; font-style: italic }
+.prose h2, .prose h3 { margin: 1.6em 0 .4em; font: italic 500 1.5em/1.1 var(--serif) }
+.prose img { max-width: 100%; height: auto }
+/* a locked story asks for a password */
+.gate { margin-top: 2.5rem; max-width: 31em; font-size: clamp(1.2rem, 1.1rem + .35vw, 1.42rem) }
+.gate label { display: block; font-style: italic }
+.gate form div { display: flex; margin-top: .9rem; max-width: 24rem }
+.gate input { flex: 1; min-width: 0; padding: .55rem .8rem; border: 3px solid var(--blue); border-radius: 0; background: none; color: var(--blue); font: 1.2rem/1.3 var(--serif); outline-offset: 3px }
+.gate input:focus-visible { outline: 3px solid var(--green) }
+.gate button { padding: .55rem 1.4rem; border: 0; border-radius: 0; background: var(--green); color: var(--night); font: 300 1rem/1.3 var(--sans); font-stretch: 125%; letter-spacing: .03em; cursor: pointer }
+.gate button:hover { background: var(--blue); color: var(--paper) }
+.gate button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+.gate [role=status] { min-height: 1.5em; margin-top: .7rem; font-size: 1.1rem }
+.gate .some { margin-top: .4rem; font-size: 1.1rem }
+.after { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 4rem 0 3.5rem var(--edge) }
+.after .all { display: block; padding: .6rem 0; font: 300 1rem/1.3 var(--sans); font-stretch: 125%; letter-spacing: .03em; text-underline-offset: .25em }
+.strip { flex: 0 1 34rem; min-width: min(75vw, 22rem); margin-left: auto; padding: 1.1rem var(--edge) 1.3rem 1.4rem; background: var(--green); color: var(--night); text-decoration: none }
+.strip small { font: 300 .95rem/1.3 var(--sans); font-stretch: 125%; letter-spacing: .03em }
+.strip b { margin-top: .2rem; font-size: 2.2rem }
+.strip:hover b { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em }
+@media (min-width: 900px) {
+  .story { --f: 1.05px }
+  .page { grid-template-columns: minmax(200px, 330px) minmax(0, 1fr); gap: 5vw; padding-top: 3rem }
+  .who { position: sticky; top: 3rem; align-self: start }
+}
+
+.lost { --f: .9px; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 2rem }
+.lost .fig { margin: 0 auto 2rem }
+.lost h1 { font-size: 3.2rem; text-align: center; margin-bottom: 1rem }
+
+@view-transition { navigation: auto }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  @view-transition { navigation: none }
+}

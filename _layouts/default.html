@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign root = page.root | default: "./" -%}
+{% if page.title %}{% assign name = page.title | append: " · " | append: site.title %}{% else %}{% assign name = site.title %}{% endif -%}
+{% assign about = page.summary | default: site.description -%}
+<title>{{ name | escape }}</title>
+<meta name="description" content="{{ about | escape }}">
+{% if page.private %}<meta name="robots" content="noindex">
+{% endif -%}
+<meta name="theme-color" content="#F8F5EE">
+<meta property="og:title" content="{{ name | escape }}">
+<meta property="og:description" content="{{ about | escape }}">
+<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/share.png">
+<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | remove: 'index.html' }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url | remove: 'index.html' }}">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{ root }}assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="{{ root }}assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}assets/icon.png" sizes="180x180">
+<link rel="manifest" href="{{ root }}site.webmanifest">
+<link rel="preload" href="{{ root }}assets/fonts/eb-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+</head>
+<body class="{{ page.layout }}">
+{{ content }}
+<script src="{{ root }}assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+---
+layout: default
+title: Add a story
+permalink: /write.html
+private: true
+---
+{% assign stories = site.stories | sort: "number" -%}
+<header class="row deskrow">
+  <a href="index.html">remote fieldwork</a>
+  <span>add a story</span>
+</header>
+<main class="desk">
+  <h1 class="slim">Add a story</h1>
+  <p class="lede">Write or paste a story here and you get one file to upload to GitHub. Nothing you type leaves this page.</p>
+  <form id="desk" novalidate>
+    <label for="pick">Which story?</label>
+    <select id="pick" name="pick">
+      <option value="">A new story</option>
+      {% for s in stories %}<option value="{{ forloop.index0 }}">{{ s.number }}. {{ s.title | escape }}{% unless s.sealed or s.access == nil %} (no text yet){% endunless %}</option>
+      {% endfor %}
+    </select>
+
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" autocomplete="off">
+
+    <div class="trio">
+      <div><label for="number">Number</label><input id="number" name="number" type="number" min="1" max="40" inputmode="numeric"></div>
+      <div><label for="city">City <small>optional</small></label><input id="city" name="city" type="text" autocomplete="off"></div>
+      <div><label for="country">Country</label><input id="country" name="country" type="text" list="countries" autocomplete="off"></div>
+    </div>
+    <p class="hint" id="number-hint" role="status"></p>
+    <datalist id="countries">{% for c in site.data.countries %}<option value="{{ c[0] | escape }}">{% endfor %}</datalist>
+
+    <details id="drawings">
+      <summary>Drawing: <b id="figure-name">wave</b></summary>
+      <fieldset class="figures"><legend class="sr">Drawing</legend>
+        {% for f in site.data.figures %}<label><input type="radio" name="figure" value="{{ f.name }}"{% if f.name == "wave" %} checked{% endif %}><span class="fig" aria-hidden="true" style="--w:{{ f.w }};--h:{{ f.h }};background-image:url(assets/art/{{ f.name }}.svg)"></span><small>{{ f.name }}</small></label>
+        {% endfor %}
+      </fieldset>
+    </details>
+
+    <fieldset class="who-can"><legend>Who can read it?</legend>
+      <label><input type="radio" name="access" value="all" checked> People with the password for everything</label>
+      <label><input type="radio" name="access" value="some"> People with either password</label>
+      <label><input type="radio" name="access" value="open"> Everyone, no password</label>
+    </fieldset>
+
+    <div id="password-part">
+      <label for="word">Password</label>
+      <div class="pair"><input id="word" name="word" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" id="load" hidden>open current text</button></div>
+      <p class="hint" id="load-hint" role="status"></p>
+    </div>
+
+    <div class="texthead"><label for="text">Story</label>
+      <span class="tools"><button type="button" data-mark="*"><i>italic</i></button><button type="button" data-mark="**"><b>bold</b></button><button type="button" data-mark="break">section break</button></span></div>
+    <textarea id="text" name="text" rows="16" aria-describedby="text-hint"></textarea>
+    <p class="hint" id="text-hint">Each new line starts a paragraph. *One star* each side makes italics, **two** make bold, and *** on its own line makes a section break.</p>
+
+    <details id="more">
+      <summary>Optional extras</summary>
+      <label for="author">Byline</label><input id="author" name="author" type="text" autocomplete="off">
+      <label for="summary">Summary <small>shown when someone shares a link; everyone can read it</small></label><input id="summary" name="summary" type="text" autocomplete="off">
+      <div id="opening-part"><label for="opening">Opening <small>shown above the password box; everyone can read it</small></label><textarea id="opening" name="opening" rows="4"></textarea></div>
+    </details>
+
+    <details id="look"><summary>Preview</summary><div class="prose" id="preview"></div></details>
+
+    <button class="go" id="go">make the file</button>
+    <p class="status" id="status" role="status"></p>
+  </form>
+  <section id="done" hidden tabindex="-1">
+    <h2>Now upload it</h2>
+    <p>Your file is <b id="file-name"></b>. If it didn’t download, <a id="again" href="#">download it again</a>.</p>
+    <ol>
+      <li>{% if site.github.repository_url %}<a href="{{ site.github.repository_url }}/upload/{{ site.github.source.branch | default: 'main' }}/_stories">Open the upload page for your stories</a>{% else %}In your repository on GitHub, open the <b>_stories</b> folder and choose <b>Add file</b>, then <b>Upload files</b>{% endif %}.</li>
+      <li>Add the file. Its name must match the one above exactly, so if your browser added something like “(1)”, rename it first.</li>
+      <li>Choose <b>Commit changes</b>. The site updates in a couple of minutes.</li>
+    </ol>
+  </section>
+  <noscript><p>This page needs JavaScript turned on.</p></noscript>
+</main>
+<script type="application/json" id="shelf">{"locks":{{ site.data.locks | jsonify }},"stories":[{% for s in stories %}{"file":{{ s.path | split: "/" | last | jsonify }},"url":{{ s.url | remove_first: "/" | jsonify }},"permalink":{{ s.url | jsonify }},"title":{{ s.title | jsonify }},"number":{{ s.number | jsonify }},"city":{{ s.city | jsonify }},"country":{{ s.country | jsonify }},"figure":{{ s.figure | default: "wave" | jsonify }},"access":{{ s.access | default: "open" | jsonify }},"author":{{ s.author | jsonify }},"summary":{{ s.summary | jsonify }},"sealed":{% if s.sealed %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
+<link rel="stylesheet" href="assets/write.css">
+<script src="assets/write.js" defer></script>

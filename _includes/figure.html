@@ -1,0 +1,2 @@
+{%- assign fig = site.data.figures | where: "name", include.name | first -%}
+<span class="fig" aria-hidden="true" style="--w:{{ fig.w }};--h:{{ fig.h }};background-image:url({{ include.root }}assets/art/{{ fig.name }}.svg);view-transition-name:person-{{ fig.name }}"></span>

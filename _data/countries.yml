@@ -1,0 +1,8 @@
+# The little sign for each country, drawn in a 20 by 20 square.
+Malaysia: '<path d="M10 0V20M6 3l8 5M14 3l-8 5M6 12l8 5M14 12l-8 5" fill="none" stroke="currentColor" stroke-width="1.7"/>'
+England: '<circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+Switzerland: '<path d="M4 1v18M8 3v18M12 1v18M16 3v18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-dasharray="1.9 2.1"/>'
+USA: '<path d="M4 4L15 15M15.5 5.5V15.5H5.5" fill="none" stroke="currentColor" stroke-width="2.8"/>'
+Wales: '<path d="M0 10H20" fill="none" stroke="currentColor" stroke-width="3.6"/>'
+Denmark: '<path d="M4 4H16V16H4Z" fill="none" stroke="currentColor" stroke-width="3.8"/>'
+Sweden: '<path d="M5 4L16 10L5 16Z" fill="none" stroke="currentColor" stroke-width="2"/>'

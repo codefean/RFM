@@ -1,0 +1,10 @@
+{%- assign some = include.all | where: "access", "some" -%}
+<div class="gate" data-access="{{ include.story.access }}" data-salt="{{ site.data.locks.salt }}" data-some="{{ site.data.locks.some }}" data-all="{{ site.data.locks.all }}" data-text="{{ include.story.sealed }}">
+  <form hidden>
+    <label for="word">This story opens with a password.</label>
+    <div><input id="word" name="word" type="text" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="gate-note"><button>open</button></div>
+    <p id="gate-note" role="status"></p>
+  </form>
+  <p class="some" hidden>Your password opens {% for s in some %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}<a href="{{ include.story.root }}{{ s.url | remove_first: '/' }}">{{ s.title }}</a>{% endfor %}. This story needs a different one.</p>
+  <noscript><p>Opening this story needs JavaScript turned on.</p></noscript>
+</div>
