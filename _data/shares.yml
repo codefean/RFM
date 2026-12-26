@@ -1,0 +1,24 @@
+# The picture shown when someone shares a link to a story. Each one has the title and drawing in it,
+# so it is only used while both still match. Otherwise the drawing is shown by itself.
+- { title: "The Exotic Animal Exporter", figure: snake, image: 01-the-exotic-animal-exporter }
+- { title: "Saggy Noah", figure: slump, image: 02-saggy-noah }
+- { title: "A Sisyphean Loss", figure: boulder, image: 03-a-sisyphean-loss }
+- { title: "Bear Grylls, Nelson Mandela, and Ken", figure: trio, image: 04-bear-grylls-nelson-mandela-and-ken }
+- { title: "The Legend of Stick Butt", figure: stick, image: 05-the-legend-of-stick-butt }
+- { title: "My Drug Dealer’s Scavenger Hunt", figure: search, image: 06-my-drug-dealers-scavenger-hunt }
+- { title: "My Peacock Kevin", figure: peacock, image: 07-my-peacock-kevin }
+- { title: "Emergency Exit", figure: exit, image: 08-emergency-exit }
+- { title: "Jane & The Copenhagen Coven", figure: witch, image: 09-jane-and-the-copenhagen-coven }
+- { title: "A Model Break-Up", figure: heartbreak, image: 10-a-model-break-up }
+- { title: "The Christmas Goose", figure: goose, image: 11-the-christmas-goose }
+- { title: "The Man in the Clock Tower", figure: clock, image: 12-the-man-in-the-clock-tower }
+- { title: "Hey, Big Balls", figure: balls, image: 13-hey-big-balls }
+- { title: "Celebrity Crush Skis Off Cliff", figure: ski, image: 14-celebrity-crush-skis-off-cliff }
+- { title: "Weed Cookies and Guns", figure: cookie, image: 15-weed-cookies-and-guns }
+- { title: "We’re on a Beaver Hunt", figure: beaver, image: 16-were-on-a-beaver-hunt }
+- { title: "Something’s Fishy at the FBI", figure: fish, image: 17-somethings-fishy-at-the-fbi }
+- { title: "Whip-its in Santa Barbara", figure: balloon, image: 18-whip-its-in-santa-barbara }
+- { title: "My Ex-Lover, The Rock Skipping Champion", figure: skip, image: 19-my-ex-lover-the-rock-skipping-champion }
+- { title: "Bugging at Boiler Room", figure: dance, image: 20-bugging-at-boiler-room }
+- { title: "Chain Smoking Filipino Men & The Dying Salmon", figure: salmon, image: 21-chain-smoking-filipino-men-and-the-dying-salmon }
+- { title: "The Sex Above Me", figure: ears, image: 22-the-sex-above-me }
